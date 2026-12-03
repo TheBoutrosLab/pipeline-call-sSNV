@@ -124,7 +124,7 @@ Computes tier-based cutoffs from a sample-specific error model.
 #### 1. Define intervals for scattering
 The `params.intersect_regions` of the reference genome are split into x intervals for parallelization, where x is defined by `params.scatter_count`.
 #### 2. Call somatic variants
-Call somatic variants with `DeepSomatic`.
+Call somatic variants with `DeepSomatic`. For tumor-only samples, calls are filtered against a panel of normals (see [DeepSomatic Specific Configuration](#deepsomatic-specific-configuration)).
 #### 3. Merge
 Merge scattered VCFs.
 #### 4. Split VCF
@@ -263,6 +263,11 @@ base_resource_update {
 | scatter_count | yes | int | Number of intervals to split the desired interval into. Mutect2 will call each interval seperately. |
 | germline_resource_gnomad_vcf | no | path | A stripped down version of the [gnomAD VCF](https://gnomad.broadinstitute.org/) stripped of all unneeded INFO fields, keeping only AF. |
 | panel_of_normals_vcf | no | path | VCF file of sites observed in normal. This could be useful for tumor only mode. |
+
+#### DeepSomatic Specific Configuration
+| Input       | Required | Type   | Description                               |
+|-------------|----|--------|-------------------------------------------|
+| deepsomatic_pon_vcf | no | path | Panel of normals VCF (bgzipped, with a `.tbi` index alongside) used to filter tumor-only calls. When unset, the GRCh38 panel bundled with DeepSomatic is used if `ncbi_build` is `GRCh38`; for other builds no PON filtering is applied. Ignored for paired samples. |
 
 #### MuSE Specific Configuration
 | Input       | Required | Type   | Description                               |

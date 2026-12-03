@@ -12,6 +12,12 @@ workflow deepsomatic {
     normal_index
 
     main:
+        if (params.sample_mode == 'tumor_only' && params.deepsomatic_pon_filtering == 'none') {
+            log.warn("DeepSomatic's bundled panel of normals is GRCh38-only and `ncbi_build` is `${params.ncbi_build}`: running tumor-only without PON filtering. Set `deepsomatic_pon_vcf` to filter with a custom panel.")
+        } else if (params.sample_mode != 'tumor_only' && !params.deepsomatic_pon_vcf.endsWith('/NO_FILE.vcf.gz')) {
+            log.warn("`deepsomatic_pon_vcf` is only used for tumor-only samples; ignoring it for sample mode `${params.sample_mode}`.")
+        }
+
         run_SplitIntervals_GATK(
             META,
             params.intersect_regions,
@@ -55,6 +61,8 @@ workflow deepsomatic {
             params.reference,
             params.reference_index,
             params.reference_dict,
+            params.deepsomatic_pon_vcf,
+            params.deepsomatic_pon_vcf_index
         )
 
         call_sSNV_DeepSomatic.out.vcf

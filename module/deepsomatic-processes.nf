@@ -5,6 +5,9 @@ log.info """\
 Docker Images:
 - docker_image_GATK:           ${params.docker_image_GATK}
 - docker_image_DeepSomatic        ${params.docker_image_deepsomatic}
+
+DeepSomatic Options:
+- PON filtering:               ${params.deepsomatic_pon_filtering}
 """
 
 /*
@@ -58,12 +61,15 @@ process convert_IntervalListToBed_GATK {
         reference_fasta: path to reference FASTA
         reference_index: path to reference FASTA index
         reference_dict: path to reference dictionary
+        pon_vcf: path to panel of normals VCF
+        pon_vcf_index: path to panel of normals VCF index
 
     params:
         params.output_dir_base: string(path)
         params.save_intermediate_files: bool.
         params.docker_image_deepsomatic: string
         params.exome: bool.
+        params.deepsomatic_pon_filtering: string, one of 'default', 'custom' or 'none'
 */
 process call_sSNV_DeepSomatic {
     container params.docker_image_deepsomatic
@@ -88,6 +94,8 @@ process call_sSNV_DeepSomatic {
     path(reference_fasta)
     path(reference_index)
     path(reference_dict)
+    path(pon_vcf)
+    path(pon_vcf_index)
 
     output:
     tuple path(vcf_filename), path("${vcf_filename}.tbi"), env(VCF_CALLS), emit: vcf
@@ -100,6 +108,12 @@ process call_sSNV_DeepSomatic {
     model_type_base = (params.exome) ? "WES" : "WGS"
     sample_mode_extension = (params.sample_mode == 'tumor_only') ? "_TUMOR_ONLY" : ""
     normal_input_args = (params.sample_mode == 'tumor_only') ? "" : "--reads_normal=${normal_bam} --sample_name_normal=\"${params.normal_id}\""
+    pon_filtering_args = ''
+    if (params.deepsomatic_pon_filtering == 'custom') {
+        pon_filtering_args = "--pon_filtering=${pon_vcf}"
+    } else if (params.deepsomatic_pon_filtering == 'default') {
+        pon_filtering_args = "--use_default_pon_filtering=true"
+    }
     """
     set -euo pipefail
 
@@ -120,7 +134,7 @@ process call_sSNV_DeepSomatic {
         --logging_dir=log \
         --intermediate_results_dir=work \
         --regions=${intervals} \
-        --use_default_pon_filtering=true
+        ${pon_filtering_args}
 
     export VCF_CALLS=`zgrep -v ^# ${vcf_filename} | wc -l`
     export GVCF_CALLS=`zgrep -v ^# ${gvcf_filename} | wc -l`
