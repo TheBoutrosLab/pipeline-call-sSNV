@@ -7,8 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add `deepsomatic_pon_vcf` for custom DeepSomatic tumor-only PON filtering
+
 ### Changed
 
+- Apply DeepSomatic default PON filtering only for GRCh38 tumor-only samples
 - Update DeepSomatic `v1.10.0` to `v1.11.0`
 
 ## [10.1.1] - 2026-11-25
