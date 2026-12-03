@@ -58,7 +58,7 @@ GitHub Package: https://github.com/uclahs-cds/docker-MuSE/pkgs/container/muse
 ##### DeepSomatic
 DeepSomatic Source: https://github.com/google/deepsomatic
 Version:  (Released on May 13, 2025)
-Docker Image: google/deepsomatic:1.9.0
+Docker Image: google/deepsomatic:1.11.0
 
 ## Variant Intersection
 ![alt text](intersect_chart.svg?raw=true)
