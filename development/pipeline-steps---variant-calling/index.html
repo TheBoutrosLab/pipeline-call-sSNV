@@ -170,7 +170,7 @@
     <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
       <li class="breadcrumb-item active">Pipeline Steps - Variant Calling</li>
     <li class="wy-breadcrumbs-aside">
-          <a href="https://github.com/TheBoutrosLab/pipeline-call-sSNV/blob/2d51e8f4ac27cc43efc780d62aaf605aaeaa021f/README.md" class="icon icon-github"> Edit on GitHub</a>
+          <a href="https://github.com/TheBoutrosLab/pipeline-call-sSNV/blob/355d782bb653b989dbbb5f592d95e35ce1246de2/README.md" class="icon icon-github"> Edit on GitHub</a>
     </li>
   </ul>
   <hr/>
@@ -225,7 +225,7 @@ ii. filter VCF output from step <code>i</code> using tumor indel pileup (from st
 <h4 id="1-define-intervals-for-scattering_1">1. Define intervals for scattering</h4>
 <p>The <code>params.intersect_regions</code> of the reference genome are split into x intervals for parallelization, where x is defined by <code>params.scatter_count</code>.</p>
 <h4 id="2-call-somatic-variants">2. Call somatic variants</h4>
-<p>Call somatic variants with <code>DeepSomatic</code>.</p>
+<p>Call somatic variants with <code>DeepSomatic</code>. For tumor-only samples, calls are filtered against a panel of normals (see <a href="../inputs/#deepsomatic-specific-configuration">DeepSomatic Specific Configuration</a>).</p>
 <h4 id="3-merge_1">3. Merge</h4>
 <p>Merge scattered VCFs.</p>
 <h4 id="4-split-vcf">4. Split VCF</h4>
