@@ -9,12 +9,21 @@
     }
   },
   {
-    "version": "v10.2.0",
-    "title": "v10.2.0",
+    "version": "v10.2.1",
+    "title": "v10.2.1",
     "aliases": [
       "release-candidate",
       "latest"
     ],
+    "properties": {
+      "commit": "a20ab49f87c65746b9fc60e508d9f1b31c4761ed",
+      "date": "2026-12-07T10:58:58-08:00"
+    }
+  },
+  {
+    "version": "v10.2.0",
+    "title": "v10.2.0",
+    "aliases": [],
     "properties": {
       "commit": "3528a448da16d6ebb71e3958647350607eef2ec7",
       "date": "2026-12-03T16:11:03-08:00"
